@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metadata-docker
+  namespace: media
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: metadata-docker
+  template:
+    metadata:
+      labels:
+        app: metadata-docker
+    spec:
+      containers:
+        - name: metadata-docker
+          image: ghcr.io/jonny-ponny/metadata-docker:1.1.3-rc.2
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: DEBUG
+              value: "False"
+            - name: TOKEN_EXPIRE_HOURS
+              value: "24"
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: TZ
+              value: "Asia/Novosibirsk"
+            - name: HTTP_PROXY
+              value: "http://100.101.220.66:10808"
+            - name: HTTPS_PROXY
+              value: "http://100.101.220.66:10808"
+          envFrom:
+            - secretRef:
+                name: metadata-docker-secrets
+          volumeMounts:
+            - name: music
+              mountPath: /music
+            - name: logs
+              mountPath: /logs
+            - name: addons
+              mountPath: /app/addons
+      volumes:
+        - name: music
+          hostPath:
+            path: /data/music
+            type: Directory
+        - name: logs
+          hostPath:
+            path: /home/user/server/metadata-docker/logs
+            type: DirectoryOrCreate
+        - name: addons
+          hostPath:
+            path: /home/user/server/metadata-docker/addons
+            type: DirectoryOrCreate

@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: slskd
+  namespace: media
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: slskd
+  template:
+    metadata:
+      labels:
+        app: slskd
+    spec:
+      containers:
+        - name: slskd
+          image: slskd/slskd:0.22.4
+          ports:
+            - containerPort: 5030
+            - containerPort: 50300
+          env:
+            - name: SLSKD_REMOTE_CONFIGURATION
+              value: "true"
+            - name: SLSKD_DOWNLOADS_DIR
+              value: "/music"
+            - name: SLSKD_INCOMPLETE_DIR
+              value: "/incomplete"
+            - name: SLSKD_SHARED_DIR
+              value: "/music"
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+          envFrom:
+            - secretRef:
+                name: slskd-secrets
+          volumeMounts:
+            - name: app
+              mountPath: /app
+            - name: music
+              mountPath: /music
+            - name: incomplete
+              mountPath: /incomplete
+      volumes:
+        - name: app
+          hostPath:
+            path: /home/user/server/slskd/app
+            type: DirectoryOrCreate
+        - name: music
+          hostPath:
+            path: /data/music
+            type: Directory
+        - name: incomplete
+          hostPath:
+            path: /data/incomplete
+            type: DirectoryOrCreate
