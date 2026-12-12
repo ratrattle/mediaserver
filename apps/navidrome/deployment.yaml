@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: navidrome
+  namespace: media
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: navidrome
+  template:
+    metadata:
+      labels:
+        app: navidrome
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: navidrome
+          image: deluan/navidrome:0.64.1
+          ports:
+            - containerPort: 4533
+          env:
+            - name: ND_BASEURL
+              value: "https://music.korobka"
+            - name: ND_SCANINTERVAL
+              value: "1m"
+            - name: ND_SESSIONTIMEOUT
+              value: "24h"
+          envFrom:
+            - secretRef:
+                name: navidrome-secrets
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: music
+              mountPath: /music
+              readOnly: true
+      volumes:
+        - name: data
+          hostPath:
+            path: /home/user/server/navidrome/navidrome_data
+            type: DirectoryOrCreate
+        - name: music
+          hostPath:
+            path: /data/music
+            type: Directory
