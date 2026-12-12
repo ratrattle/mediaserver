@@ -31,6 +31,8 @@ spec:
               value: "1m"
             - name: ND_SESSIONTIMEOUT
               value: "24h"
+            - name: ND_RECENTLYADDEDBY
+              value: "modtime"
           envFrom:
             - secretRef:
                 name: navidrome-secrets
