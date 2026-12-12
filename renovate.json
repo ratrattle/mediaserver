@@ -1,0 +1,16 @@
+{
+  "$schema": "https://renovatebot.com",
+  "extends": [
+    "config:recommended"
+  ],
+  "flux": {
+    "managerFilePatterns": [
+      "/^apps/.+\.ya?ml$/"
+    ]
+  },
+  "kubernetes": {
+    "managerFilePatterns": [
+      "/^apps/.+\.ya?ml$/"
+    ]
+  }
+}
