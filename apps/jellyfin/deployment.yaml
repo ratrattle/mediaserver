@@ -15,11 +15,10 @@ spec:
       labels:
         app: jellyfin
     spec:
+      runtimeClassName: nvidia
       containers:
         - name: jellyfin
           image: jellyfin/jellyfin:10.10.6
-          securityContext:
-            privileged: true
           ports:
             - containerPort: 8096
           env:
@@ -31,6 +30,10 @@ spec:
               value: "1000"
             - name: GID
               value: "1000"
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: "all"
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: "compute,video,utility"
             - name: HTTP_PROXY
               value: "http://100.101.220.66:10808"
             - name: HTTPS_PROXY
@@ -42,8 +45,6 @@ spec:
               mountPath: /media
             - name: cache
               mountPath: /cache
-            - name: dri
-              mountPath: /dev/dri
       volumes:
         - name: config
           hostPath:
@@ -57,7 +58,3 @@ spec:
           hostPath:
             path: /home/user/server/jellyfin/cache
             type: DirectoryOrCreate
-        - name: dri
-          hostPath:
-            path: /dev/dri
-            type: Directory
