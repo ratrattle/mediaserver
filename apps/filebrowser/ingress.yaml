@@ -6,7 +6,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: files.korobka.local
+    - host: files.korobka.meow
       http:
         paths:
           - path: /

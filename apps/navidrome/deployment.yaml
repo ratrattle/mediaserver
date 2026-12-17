@@ -26,7 +26,7 @@ spec:
             - containerPort: 4533
           env:
             - name: ND_BASEURL
-              value: "https://music.korobka.local"
+              value: "https://music.korobka.meow"
             - name: ND_SCANINTERVAL
               value: "1m"
             - name: ND_SESSIONTIMEOUT
