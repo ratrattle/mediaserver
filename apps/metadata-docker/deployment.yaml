@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: metadata-docker
-          image: ghcr.io/jonny-ponny/metadata-docker:1.1.3-rc.2
+          image: ghcr.io/jonny-ponny/metadata-docker:1.2.1-rc.2
           ports:
             - containerPort: 5000
           env:
